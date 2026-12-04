@@ -1,0 +1,1426 @@
+/* ==========================================================================
+   PROJETO DE EXTENSÃO — EQUIPE ATLAS | IFSP CAMPUS GUARULHOS
+   Sistema Visual Institucional (Portaria Setec/MEC nº 31/2015) + Padrão ABNT
+   ========================================================================== */
+
+:root {
+  /* Cores oficiais da Rede Federal / IFSP */
+  --ifsp-verde: #2F9E41;
+  --ifsp-verde-escuro: #185A24;
+  --ifsp-verde-topo: #12421B;
+  --ifsp-verde-suave: #EEF6F0;
+  --ifsp-vermelho: #CD191E;
+
+  /* Neutros editoriais e acadêmicos */
+  --papel: #FFFFFF;
+  --papel-fundo: #F4F6F5;
+  --papel-suave: #F8FAF9;
+  --papel-cabecalho: #EDF2EE;
+  --borda: #D3DCD6;
+  --borda-forte: #8A9A8F;
+  --texto: #1A1F1C;
+  --texto-secundario: #46534B;
+  --texto-suave: #5D6B62;
+
+  /* Tipografia institucional (Open Sans) e editorial (Source Serif 4) */
+  --fonte-sans: 'Open Sans', Arial, Helvetica, sans-serif;
+  --fonte-serif: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+
+  /* Medidas e ritmo */
+  --largura-max: 1080px;
+  --raio: 3px;
+  --transicao: 0.16s ease;
+}
+
+/* Reset básico e tipografia base */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  scroll-padding-top: 96px;
+}
+
+body {
+  margin: 0;
+  font-family: var(--fonte-sans);
+  font-size: 1rem;
+  line-height: 1.68;
+  color: var(--texto);
+  background-color: var(--papel-fundo);
+  -webkit-font-smoothing: antialiased;
+}
+
+img,
+svg,
+video {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: var(--ifsp-verde-escuro);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  transition: color var(--transicao);
+}
+
+a:hover {
+  color: var(--ifsp-verde-topo);
+}
+
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--ifsp-verde-escuro);
+  outline-offset: 2px;
+}
+
+/* Link de acessibilidade: pular para o conteúdo */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 1000;
+  padding: 0.75rem 1.25rem;
+  background: var(--ifsp-verde-topo);
+  color: #FFFFFF;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  left: 0;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--largura-max);
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+/* ==========================================================================
+   1. BARRA INSTITUCIONAL SUPERIOR E CABEÇALHO
+   ========================================================================== */
+
+.barra-institucional {
+  background-color: var(--ifsp-verde-topo);
+  color: #E7EFE9;
+  font-size: 0.78rem;
+  letter-spacing: 0.01em;
+  border-bottom: 1px solid #0C3113;
+}
+
+.barra-institucional__inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem 1.25rem;
+  padding: 0.45rem 0;
+}
+
+.barra-institucional__orgao {
+  font-weight: 600;
+}
+
+.barra-institucional__meta {
+  color: #C7DBCC;
+}
+
+.cabecalho {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: var(--papel);
+  border-top: 3px solid var(--ifsp-verde);
+  border-bottom: 1px solid var(--borda);
+}
+
+.cabecalho__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  min-height: 76px;
+  padding: 0.65rem 0;
+}
+
+.identidade {
+  display: flex;
+  align-items: center;
+  gap: 1.15rem;
+  text-decoration: none;
+  color: inherit;
+}
+
+.identidade__ifsp {
+  height: 48px;
+  width: auto;
+  flex-shrink: 0;
+}
+
+.identidade__divisor {
+  width: 1px;
+  height: 38px;
+  background-color: var(--borda);
+  flex-shrink: 0;
+}
+
+.identidade__projeto {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.25;
+}
+
+.identidade__sigla {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ifsp-verde-escuro);
+}
+
+.identidade__nome {
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--texto);
+}
+
+.identidade__sub {
+  font-size: 0.78rem;
+  color: var(--texto-secundario);
+}
+
+/* Navegação Principal */
+.nav-toggle {
+  display: none;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.45rem 0.75rem;
+  background: var(--papel);
+  border: 1px solid var(--borda-forte);
+  border-radius: var(--raio);
+  font-family: var(--fonte-sans);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--texto);
+  cursor: pointer;
+}
+
+.nav-toggle:hover {
+  background: var(--papel-suave);
+}
+
+.nav-principal__lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.nav-principal__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.55rem 0.9rem;
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--texto-secundario);
+  border-bottom: 3px solid transparent;
+  transition: color var(--transicao), border-color var(--transicao), background-color var(--transicao);
+}
+
+.nav-principal__num {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--texto-suave);
+}
+
+.nav-principal__link:hover {
+  color: var(--texto);
+  background-color: var(--papel-suave);
+}
+
+.nav-principal__link[aria-current="page"] {
+  color: var(--ifsp-verde-escuro);
+  border-bottom-color: var(--ifsp-verde);
+}
+
+.nav-principal__link[aria-current="page"] .nav-principal__num {
+  color: var(--ifsp-verde-escuro);
+}
+
+/* ==========================================================================
+   2. CABEÇALHO DOCUMENTAL (FAIXA DE TÍTULO DA PÁGINA — PADRÃO ACADÊMICO)
+   ========================================================================== */
+
+.capa-pagina {
+  background-color: var(--papel);
+  border-bottom: 1px solid var(--borda);
+  padding: 2rem 0 2.15rem;
+}
+
+.trilha {
+  margin: 0 0 0.85rem;
+  font-size: 0.8rem;
+  color: var(--texto-suave);
+}
+
+.trilha a {
+  color: var(--texto-secundario);
+  text-decoration: none;
+}
+
+.trilha a:hover {
+  text-decoration: underline;
+  color: var(--ifsp-verde-escuro);
+}
+
+.trilha__sep {
+  margin: 0 0.4rem;
+  color: var(--borda-forte);
+}
+
+.capa-pagina__categoria {
+  display: inline-block;
+  margin: 0 0 0.55rem;
+  padding: 0.18rem 0.55rem;
+  font-size: 0.73rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--ifsp-verde-escuro);
+  background-color: var(--ifsp-verde-suave);
+  border-left: 3px solid var(--ifsp-verde);
+}
+
+.capa-pagina__titulo {
+  margin: 0 0 0.75rem;
+  font-family: var(--fonte-serif);
+  font-size: clamp(1.65rem, 2.7vw, 2.25rem);
+  font-weight: 700;
+  line-height: 1.24;
+  color: var(--texto);
+  max-width: 820px;
+}
+
+.capa-pagina__resumo {
+  margin: 0;
+  font-size: 1.02rem;
+  line-height: 1.65;
+  color: var(--texto-secundario);
+  max-width: 760px;
+}
+
+.capa-pagina__metadados {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.75rem;
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--borda);
+  font-size: 0.84rem;
+  color: var(--texto-secundario);
+}
+
+.capa-pagina__metadados strong {
+  color: var(--texto);
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   3. ESTRUTURA DE DOCUMENTO PRINCIPAL + SUMÁRIO LATERAL
+   ========================================================================== */
+
+.conteudo-principal {
+  padding: 2rem 0 3.5rem;
+}
+
+.layout-documento {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 235px;
+  gap: 2.25rem;
+  align-items: start;
+}
+
+.folha-documento {
+  min-width: 0;
+  background-color: var(--papel);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  padding: 2.25rem 2.5rem;
+}
+
+/* Sumário Lateral (Padrão Portal Acadêmico / Documentação Técnica) */
+.sumario-lateral {
+  min-width: 0;
+  position: sticky;
+  top: 96px;
+  background-color: var(--papel);
+  border: 1px solid var(--borda);
+  border-top: 3px solid var(--ifsp-verde);
+  border-radius: var(--raio);
+  padding: 1.15rem 1.2rem;
+}
+
+.sumario-lateral__titulo {
+  margin: 0 0 0.75rem;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--texto-suave);
+}
+
+.sumario-lateral__lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.sumario-lateral__lista a {
+  display: block;
+  font-size: 0.84rem;
+  line-height: 1.4;
+  color: var(--texto-secundario);
+  text-decoration: none;
+  padding: 0.2rem 0 0.2rem 0.65rem;
+  border-left: 2px solid transparent;
+}
+
+.sumario-lateral__lista a:hover,
+.sumario-lateral__lista a.ativo {
+  color: var(--ifsp-verde-escuro);
+  border-left-color: var(--ifsp-verde);
+  font-weight: 600;
+}
+
+.sumario-lateral__acao {
+  margin-top: 1.1rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--borda);
+  font-size: 0.8rem;
+  color: var(--texto-secundario);
+}
+
+.sumario-lateral__acao p {
+  margin: 0 0 0.5rem;
+}
+
+/* ==========================================================================
+   4. SEÇÕES E TIPOGRAFIA ABNT (NBR 6024 / NBR 14724 / NBR 10520)
+   ========================================================================== */
+
+.secao {
+  margin-bottom: 2.75rem;
+}
+
+.secao:last-child {
+  margin-bottom: 0;
+}
+
+/* Seção primária ABNT (numerada, caixa alta sóbria, filete inferior) */
+.secao__titulo {
+  margin: 0 0 1.15rem;
+  padding-bottom: 0.45rem;
+  border-bottom: 1px solid var(--borda);
+  font-family: var(--fonte-sans);
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--texto);
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+}
+
+.secao__num {
+  color: var(--ifsp-verde-escuro);
+  font-weight: 700;
+}
+
+/* Seção secundária ABNT (1.1, 2.1, etc.) */
+.subsecao__titulo {
+  margin: 1.6rem 0 0.65rem;
+  font-family: var(--fonte-sans);
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--texto);
+}
+
+.subsecao__num {
+  color: var(--ifsp-verde-escuro);
+  margin-right: 0.35rem;
+}
+
+.folha-documento p {
+  margin: 0 0 1rem;
+  text-align: left;
+}
+
+.folha-documento p:last-child {
+  margin-bottom: 0;
+}
+
+.lista-academica {
+  margin: 0.5rem 0 1.15rem;
+  padding-left: 1.35rem;
+}
+
+.lista-academica li {
+  margin-bottom: 0.45rem;
+}
+
+/* ==========================================================================
+   5. ELEMENTOS ABNT: QUADROS, TABELAS (IBGE), FIGURAS E CITAÇÕES (NBR 10520)
+   ========================================================================== */
+
+.abnt-bloco {
+  margin: 1.5rem 0;
+}
+
+.abnt-titulo {
+  margin: 0 0 0.5rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--texto);
+  line-height: 1.45;
+}
+
+.abnt-fonte {
+  margin: 0.45rem 0 0 !important;
+  font-size: 0.8rem;
+  color: var(--texto-suave);
+  line-height: 1.45;
+}
+
+.tabela-responsiva {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Quadro ABNT (dados textuais: bordas fechadas em todos os lados) */
+.abnt-quadro {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+  border: 1px solid var(--borda-forte);
+  background-color: var(--papel);
+}
+
+.abnt-quadro th,
+.abnt-quadro td {
+  padding: 0.65rem 0.85rem;
+  border: 1px solid var(--borda);
+  text-align: left;
+  vertical-align: top;
+}
+
+.abnt-quadro thead th {
+  background-color: var(--papel-cabecalho);
+  font-weight: 700;
+  color: var(--texto);
+  border-bottom: 1px solid var(--borda-forte);
+}
+
+.abnt-quadro tbody th {
+  background-color: var(--papel-suave);
+  font-weight: 600;
+  width: 32%;
+  color: var(--texto);
+}
+
+/* Tabela ABNT / IBGE (dados numéricos: laterais abertas, topo e base espessos) */
+.abnt-tabela {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+  border-top: 2px solid var(--texto);
+  border-bottom: 2px solid var(--texto);
+  background-color: var(--papel);
+}
+
+.abnt-tabela th,
+.abnt-tabela td {
+  padding: 0.65rem 0.85rem;
+  border-left: none;
+  border-right: none;
+  text-align: left;
+  vertical-align: top;
+}
+
+.abnt-tabela thead th {
+  border-bottom: 1px solid var(--texto);
+  font-weight: 700;
+  background-color: transparent;
+}
+
+.abnt-tabela tbody tr + tr td {
+  border-top: 1px solid var(--borda);
+}
+
+.abnt-tabela .num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* Figura ABNT */
+.abnt-figura {
+  margin: 1.5rem 0;
+}
+
+.abnt-figura__quadro {
+  border: 1px solid var(--borda);
+  background-color: var(--papel-suave);
+  overflow: hidden;
+}
+
+.abnt-figura__quadro img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Caixa de Nota Institucional / Aviso LGPD / Resumo */
+.nota-institucional {
+  margin: 1.35rem 0;
+  padding: 1rem 1.2rem;
+  background-color: var(--papel-suave);
+  border: 1px solid var(--borda);
+  border-left: 4px solid var(--ifsp-verde);
+  font-size: 0.92rem;
+}
+
+.nota-institucional--alerta {
+  border-left-color: var(--ifsp-vermelho);
+  background-color: #FDF8F8;
+}
+
+.nota-institucional__logo {
+  width: 140px;
+  height: auto;
+  margin: 0.45rem 0 0.6rem;
+}
+
+.nota-institucional__titulo {
+  margin: 0 0 0.35rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--texto);
+}
+
+/* ==========================================================================
+   6. COMPONENTES ESPECÍFICOS DAS 3 PÁGINAS
+   ========================================================================== */
+
+/* Espaço digno para foto / mídia ainda não inserida */
+.midia-slot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  min-height: 250px;
+  padding: 2rem 1.5rem;
+  background-color: var(--papel-suave);
+  background-image: linear-gradient(to right, rgba(211, 220, 214, 0.35) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(211, 220, 214, 0.35) 1px, transparent 1px);
+  background-size: 24px 24px;
+  color: var(--texto-secundario);
+}
+
+.midia-slot__rotulo {
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--ifsp-verde-escuro);
+  margin-bottom: 0.35rem;
+}
+
+.midia-slot__titulo {
+  font-size: 0.96rem;
+  font-weight: 600;
+  color: var(--texto);
+  margin: 0 0 0.35rem;
+}
+
+.midia-slot__caminho {
+  font-family: Consolas, 'Courier New', monospace;
+  font-size: 0.8rem;
+  color: var(--texto-suave);
+  background: var(--papel);
+  border: 1px solid var(--borda);
+  padding: 0.2rem 0.5rem;
+  border-radius: 2px;
+}
+
+/* Selo institucional para Product Owner / Funções */
+.selo-papel {
+  display: inline-block;
+  padding: 0.14rem 0.48rem;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  border-radius: 2px;
+  border: 1px solid var(--borda-forte);
+  background-color: var(--papel-suave);
+  color: var(--texto);
+  white-space: nowrap;
+}
+
+.selo-papel--po {
+  background-color: var(--ifsp-verde-suave);
+  border-color: var(--ifsp-verde);
+  color: var(--ifsp-verde-escuro);
+}
+
+/* Grade de navegação entre páginas (Rodapé interno da página 1) */
+.grade-navegacao {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.galeria-tres-imagens {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  width: 100%;
+}
+
+.galeria-tres-imagens img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+/* Responsividade para celulares */
+@media (max-width: 600px) {
+  .galeria-tres-imagens {
+    grid-template-columns: 1fr;
+  }
+
+  .galeria-tres-imagens img {
+    height: auto;
+    max-height: 300px;
+  }
+}
+
+.cartao-link {
+  display: block;
+  padding: 1.15rem 1.25rem;
+  border: 1px solid var(--borda);
+  border-top: 3px solid var(--ifsp-verde);
+  background-color: var(--papel-suave);
+  text-decoration: none;
+  color: var(--texto);
+  transition: background-color var(--transicao), border-color var(--transicao);
+}
+
+.cartao-link:hover {
+  background-color: var(--ifsp-verde-suave);
+  border-color: var(--ifsp-verde);
+  color: var(--texto);
+}
+
+.cartao-link__etiqueta {
+  display: block;
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ifsp-verde-escuro);
+  margin-bottom: 0.25rem;
+}
+
+.cartao-link__titulo {
+  display: block;
+  font-family: var(--fonte-serif);
+  font-size: 1.08rem;
+  font-weight: 700;
+  margin-bottom: 0.35rem;
+}
+
+.cartao-link__desc {
+  display: block;
+  font-size: 0.87rem;
+  color: var(--texto-secundario);
+  line-height: 1.5;
+}
+
+/* Página 2: Entrevista (Imagem ilustrativa + Player de Áudio lado a lado) */
+.entrevista-grade {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 1.5rem;
+  align-items: start;
+  margin: 1.25rem 0 1.75rem;
+}
+
+.entrevista-grade .abnt-figura {
+  margin: 0;
+}
+
+.painel-audio {
+  border: 1px solid var(--borda);
+  background-color: var(--papel-suave);
+  padding: 1.25rem;
+}
+
+.painel-audio__cabecalho {
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ifsp-verde-escuro);
+  margin-bottom: 0.35rem;
+}
+
+.painel-audio__titulo {
+  margin: 0 0 0.5rem;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--texto);
+}
+
+.painel-audio audio {
+  width: 100%;
+  margin-bottom: 0.75rem;
+}
+
+.painel-audio__status {
+  font-size: 0.8rem;
+  color: var(--texto-suave);
+  padding-top: 0.65rem;
+  border-top: 1px solid var(--borda);
+}
+
+/* Linha do Tempo Metodológica (Problema -> Demanda -> Ação -> Objetivo) */
+.fluxo-etapas {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem;
+  margin: 1.35rem 0;
+  padding: 0;
+  list-style: none;
+}
+
+.fluxo-etapas__item {
+  border: 1px solid var(--borda);
+  border-top: 3px solid var(--ifsp-verde);
+  background-color: var(--papel-suave);
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.fluxo-etapas__passo {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ifsp-verde-escuro);
+  margin-bottom: 0.3rem;
+}
+
+.fluxo-etapas__titulo {
+  margin: 0 0 0.45rem;
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: var(--texto);
+}
+
+.fluxo-etapas__texto {
+  margin: 0 !important;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: var(--texto-secundario);
+}
+
+/* Página 3: Faixa de Indicadores Sóbria */
+.grade-indicadores {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border: 1px solid var(--borda);
+  background-color: var(--papel-suave);
+  margin: 1.25rem 0 1.5rem;
+}
+
+.indicador {
+  padding: 1rem 1.1rem;
+  border-right: 1px solid var(--borda);
+}
+
+.indicador:last-child {
+  border-right: none;
+}
+
+.indicador__valor {
+  display: block;
+  font-family: var(--fonte-serif);
+  font-size: 1.55rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--ifsp-verde-escuro);
+  margin-bottom: 0.2rem;
+}
+
+.indicador__rotulo {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--texto);
+}
+
+.indicador__detalhe {
+  display: block;
+  font-size: 0.76rem;
+  color: var(--texto-suave);
+  margin-top: 0.15rem;
+}
+
+/* Passo a passo da Oficina (4 etapas do Plano de Aula C) */
+.etapas-oficina {
+  list-style: none;
+  margin: 1.25rem 0 1.75rem;
+  padding: 0;
+  border-left: 2px solid var(--ifsp-verde);
+  padding-left: 1.35rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.etapa-oficina {
+  position: relative;
+  border: 1px solid var(--borda);
+  background-color: var(--papel);
+  padding: 1rem 1.2rem;
+}
+
+.etapa-oficina::before {
+  content: "";
+  position: absolute;
+  left: -1.78rem;
+  top: 1.2rem;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: var(--ifsp-verde);
+  border: 2px solid var(--papel);
+  box-shadow: 0 0 0 1px var(--ifsp-verde);
+}
+
+.etapa-oficina__topo {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.etapa-oficina__titulo {
+  margin: 0;
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--texto);
+}
+
+
+/* Documentos Pedagógicos (Links para PDFs reais) */
+.grade-documentos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 1rem 0;
+}
+
+.doc-item {
+  border: 1px solid var(--borda);
+  background-color: var(--papel-suave);
+  padding: 1rem 1.15rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.doc-item__tipo {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ifsp-vermelho);
+}
+
+.doc-item__titulo {
+  margin: 0.2rem 0 0.35rem;
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: var(--texto);
+}
+
+.doc-item__desc {
+  margin: 0 !important;
+  font-size: 0.85rem;
+  color: var(--texto-secundario);
+}
+
+.botao-institucional {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  align-self: flex-start;
+  padding: 0.45rem 0.9rem;
+  background-color: var(--ifsp-verde-escuro);
+  color: #FFFFFF;
+  text-decoration: none;
+  font-size: 0.84rem;
+  font-weight: 600;
+  border-radius: var(--raio);
+  border: 1px solid var(--ifsp-verde-escuro);
+  transition: background-color var(--transicao);
+}
+
+.botao-institucional:hover {
+  background-color: var(--ifsp-verde-topo);
+  color: #FFFFFF;
+}
+
+/* Catálogo de Materiais */
+.grade-materiais {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 1.25rem 0;
+}
+
+.material-card {
+  border: 1px solid var(--borda);
+  background-color: var(--papel);
+  padding: 1.05rem 1.15rem;
+}
+
+.material-card__codigo {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ifsp-verde-escuro);
+  margin-bottom: 0.25rem;
+}
+
+.material-card__nome {
+  margin: 0 0 0.4rem;
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: var(--texto);
+}
+
+.material-card__uso {
+  margin: 0 !important;
+  font-size: 0.87rem;
+  color: var(--texto-secundario);
+  line-height: 1.52;
+}
+
+/* Galeria Fotográfica com Lightbox */
+.galeria-grade {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 1.25rem 0 1.75rem;
+}
+
+.galeria-item--principal {
+  grid-column: 1 / -1;
+}
+
+.galeria-item--principal .galeria-item__thumb {
+  aspect-ratio: 16 / 9;
+}
+
+.galeria-item {
+  margin: 0;
+  border: 1px solid var(--borda);
+  background-color: var(--papel);
+  display: flex;
+  flex-direction: column;
+}
+
+.galeria-item__btn {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: none;
+  background: var(--papel-suave);
+  cursor: pointer;
+  text-align: left;
+  position: relative;
+  overflow: hidden;
+}
+
+.galeria-item__btn:hover .galeria-item__ampliar {
+  opacity: 1;
+}
+
+.galeria-item__thumb {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  display: block;
+}
+
+.galeria-item__slot {
+  aspect-ratio: 4 / 3;
+  min-height: 155px;
+  padding: 1rem;
+}
+
+.galeria-item__ampliar {
+  position: absolute;
+  right: 0.5rem;
+  bottom: 0.5rem;
+  padding: 0.2rem 0.5rem;
+  background: rgba(18, 66, 27, 0.9);
+  color: #FFFFFF;
+  font-size: 0.72rem;
+  font-weight: 600;
+  border-radius: 2px;
+  opacity: 0.88;
+  transition: opacity var(--transicao);
+}
+
+.galeria-item__legenda {
+  padding: 0.65rem 0.75rem;
+  border-top: 1px solid var(--borda);
+  font-size: 0.8rem;
+  line-height: 1.45;
+  color: var(--texto-secundario);
+}
+
+.galeria-item__legenda strong {
+  color: var(--texto);
+}
+
+/* Vídeo Demonstrativo */
+.video-quadro {
+  border: 1px solid var(--borda);
+  background-color: #141916;
+}
+
+.video-quadro video {
+  width: 100%;
+  max-height: 440px;
+  display: block;
+}
+
+/* Lightbox Modal Acessível */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background-color: rgba(15, 22, 18, 0.86);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+}
+
+.lightbox.aberto {
+  display: flex;
+}
+
+.lightbox__dialogo {
+  position: relative;
+  width: 100%;
+  max-width: 820px;
+  background-color: var(--papel);
+  border: 1px solid var(--borda-forte);
+  border-top: 4px solid var(--ifsp-verde);
+  padding: 1.25rem;
+}
+
+.lightbox__barra {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--borda);
+  margin-bottom: 1rem;
+}
+
+.lightbox__titulo {
+  margin: 0;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--texto);
+}
+
+.lightbox__controles {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.lightbox__btn {
+  padding: 0.35rem 0.7rem;
+  border: 1px solid var(--borda-forte);
+  background: var(--papel-suave);
+  color: var(--texto);
+  font-family: var(--fonte-sans);
+  font-size: 0.82rem;
+  font-weight: 600;
+  border-radius: 2px;
+  cursor: pointer;
+}
+
+.lightbox__btn:hover {
+  background: var(--ifsp-verde-suave);
+  border-color: var(--ifsp-verde);
+}
+
+.lightbox__conteudo {
+  background: var(--papel-suave);
+  border: 1px solid var(--borda);
+  min-height: 280px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lightbox__conteudo img {
+  max-height: 62vh;
+  width: auto;
+  margin: 0 auto;
+}
+
+.lightbox__legenda {
+  margin: 0.85rem 0 0;
+  font-size: 0.86rem;
+  color: var(--texto-secundario);
+}
+
+/* ==========================================================================
+   7. RODAPÉ INSTITUCIONAL
+   ========================================================================== */
+
+.rodape {
+  background-color: var(--papel);
+  border-top: 3px solid var(--ifsp-verde);
+  color: var(--texto-secundario);
+  font-size: 0.86rem;
+}
+
+.rodape__grade {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr;
+  gap: 2rem;
+  padding: 2.25rem 0 1.75rem;
+}
+
+.rodape__titulo {
+  margin: 0 0 0.65rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--texto);
+}
+
+.rodape__logo {
+  height: 44px;
+  width: auto;
+  margin-bottom: 0.75rem;
+}
+
+.rodape p {
+  margin: 0 0 0.55rem;
+  line-height: 1.55;
+}
+
+.rodape__lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.rodape__base {
+  border-top: 1px solid var(--borda);
+  background-color: var(--papel-suave);
+  padding: 0.9rem 0;
+  font-size: 0.78rem;
+  color: var(--texto-suave);
+  text-align: center;
+}
+
+
+/* ==========================================================================
+   8. RESPONSIVIDADE
+   ========================================================================== */
+
+@media (max-width: 960px) {
+  .layout-documento {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .sumario-lateral {
+    position: static;
+    order: -1;
+  }
+
+  .fluxo-etapas {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .grade-indicadores {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .indicador:nth-child(2) {
+    border-right: none;
+  }
+
+  .indicador:nth-child(1),
+  .indicador:nth-child(2) {
+    border-bottom: 1px solid var(--borda);
+  }
+
+  .rodape__grade {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 740px) {
+  .container {
+    padding: 0 1rem;
+  }
+
+  .folha-documento {
+    padding: 1.5rem 1.25rem;
+  }
+
+  .identidade__divisor,
+  .identidade__projeto {
+    display: none;
+  }
+
+  .nav-toggle {
+    display: inline-flex;
+  }
+
+  .nav-principal {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    background-color: var(--papel);
+    border-bottom: 1px solid var(--borda-forte);
+    display: none;
+    padding: 0.5rem 1rem 0.9rem;
+  }
+
+  .nav-principal.aberto {
+    display: block;
+  }
+
+  .nav-principal__lista {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .nav-principal__link {
+    border-bottom: none;
+    border-left: 3px solid transparent;
+    padding: 0.65rem 0.75rem;
+  }
+
+  .nav-principal__link[aria-current="page"] {
+    border-left-color: var(--ifsp-verde);
+    background-color: var(--ifsp-verde-suave);
+  }
+
+  .entrevista-grade,
+  .grade-navegacao,
+  .grade-documentos,
+  .grade-materiais,
+  .galeria-grade,
+  .fluxo-etapas,
+  .rodape__grade {
+    grid-template-columns: 1fr;
+  }
+
+  .abnt-quadro tbody th {
+    width: auto;
+  }
+}
+
+/* ==========================================================================
+   9. ESTILO DE IMPRESSÃO (PADRÃO DOCUMENTO ACADÊMICO)
+   ========================================================================== */
+
+@media print {
+  body {
+    background: #FFFFFF;
+    color: #000000;
+    font-size: 11pt;
+    line-height: 1.5;
+  }
+
+  .barra-institucional,
+  .nav-principal,
+  .nav-toggle,
+  .sumario-lateral,
+  .skip-link,
+  .lightbox,
+  .galeria-item__ampliar {
+    display: none !important;
+  }
+
+  .cabecalho {
+    position: static;
+    border-top: none;
+    border-bottom: 1pt solid #000000;
+  }
+
+  .layout-documento {
+    display: block;
+  }
+
+  .folha-documento {
+    border: none;
+    padding: 0;
+  }
+
+  a {
+    color: #000000;
+    text-decoration: none;
+  }
+}

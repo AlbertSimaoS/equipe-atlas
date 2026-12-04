@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 272 52" role="img" aria-labelledby="ifsp-logo-title">
+  <title id="ifsp-logo-title">Instituto Federal de Educação, Ciência e Tecnologia de São Paulo — Campus Guarulhos</title>
+  <!-- Símbolo oficial da Rede Federal (malha de 10 módulos, Portaria Setec/MEC nº 31/2015) -->
+  <g transform="translate(2, 2)">
+    <!-- Linha 1: círculo vermelho (1,1x) + 2 módulos verdes -->
+    <circle cx="5.5" cy="5.5" r="5.5" fill="#CD191E"/>
+    <rect x="12.5" y="0.5" width="10" height="10" rx="1" fill="#2F9E41"/>
+    <rect x="24.5" y="0.5" width="10" height="10" rx="1" fill="#2F9E41"/>
+    <!-- Linha 2: 2 módulos verdes -->
+    <rect x="0.5" y="12.5" width="10" height="10" rx="1" fill="#2F9E41"/>
+    <rect x="12.5" y="12.5" width="10" height="10" rx="1" fill="#2F9E41"/>
+    <!-- Linha 3: 3 módulos verdes -->
+    <rect x="0.5" y="24.5" width="10" height="10" rx="1" fill="#2F9E41"/>
+    <rect x="12.5" y="24.5" width="10" height="10" rx="1" fill="#2F9E41"/>
+    <rect x="24.5" y="24.5" width="10" height="10" rx="1" fill="#2F9E41"/>
+    <!-- Linha 4: 2 módulos verdes -->
+    <rect x="0.5" y="36.5" width="10" height="10" rx="1" fill="#2F9E41"/>
+    <rect x="12.5" y="36.5" width="10" height="10" rx="1" fill="#2F9E41"/>
+  </g>
+  <!-- Assinatura tipográfica oficial (Open Sans) -->
+  <g fill="#1A1F1C" font-family="'Open Sans', Arial, Helvetica, sans-serif">
+    <text x="48" y="19" font-size="14.5" font-weight="700" letter-spacing="0.2">INSTITUTO FEDERAL</text>
+    <text x="48" y="34.5" font-size="12.5" font-weight="600" fill="#1A1F1C">São Paulo</text>
+    <text x="48" y="47.5" font-size="11" font-weight="400" fill="#4B5750">Campus Guarulhos</text>
+  </g>
+</svg>
