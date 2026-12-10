@@ -1,7 +1,84 @@
-/* ==========================================================================
-   PROJETO DE EXTENSÃO — EQUIPE ATLAS | IFSP CAMPUS GUARULHOS
-   Sistema Visual Institucional (Portaria Setec/MEC nº 31/2015) + Padrão ABNT
-   ========================================================================== */
+.subsecao__titulo {
+  margin: 2rem 0 1rem;
+  font-size: 1.15rem;
+}
+
+.demandante {
+  display: grid;
+  grid-template-columns: minmax(200px, 300px) 1fr;
+  gap: 2rem;
+  align-items: start;
+  padding: 1.5rem;
+  border: 1px solid #d0d7de;
+  border-left: 4px solid #1f7a3d;
+  border-radius: 6px;
+  background: #fafbfc;
+}
+
+.demandante__foto {
+  margin: 0;
+  text-align: center;
+}
+
+.demandante__foto img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: 6px;
+  border: 1px solid #d0d7de;
+}
+
+.demandante__foto figcaption {
+  margin-top: .6rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.demandante__foto figcaption span {
+  font-weight: 400;
+  font-size: .9rem;
+  opacity: .8;
+}
+
+.demandante__resumo {
+  margin: 0 0 1rem;
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.demandante__lista {
+  margin: 0;
+}
+
+.demandante__lista dt {
+  margin-top: 1rem;
+  font-weight: 700;
+  color: #1f7a3d;
+  text-transform: uppercase;
+  font-size: .8rem;
+  letter-spacing: .05em;
+}
+
+.demandante__lista dt:first-child {
+  margin-top: 0;
+}
+
+.demandante__lista dd {
+  margin: .25rem 0 0;
+  line-height: 1.6;
+}
+
+@media (max-width: 700px) {
+  .demandante {
+    grid-template-columns: 1fr;
+  }
+
+  .demandante__foto {
+    max-width: 260px;
+    margin: 0 auto;
+  }
+}
 
 :root {
   /* Cores oficiais da Rede Federal / IFSP */
